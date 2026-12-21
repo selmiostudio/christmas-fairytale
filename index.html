@@ -1,1 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#D9ECF5">
+<meta name="description" content="Волшебная интерактивная новогодняя открытка. Загадайте желание и поделитесь сказкой.">
+<title>Новогодняя сказка • 2027</title>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="script.js?v=2" defer></script>
+</head>
+<body>
 
+<a class="skip" href="#final-anchor" data-i18n="skip">К поздравлению</a>
+
+<header class="controls">
+  <a class="wordmark" href="#start" aria-label="На главную">
+    <span>✦</span>
+    <span data-i18n="brand">Зимняя сказка</span>
+  </a>
+  <div class="control-right">
+    <label class="sr-only" for="language" data-i18n="language">Язык</label>
+    <select id="language" aria-label="Язык">
+      <option value="ru">RU</option>
+      <option value="hy">ՀԱՅ</option>
+      <option value="en">EN</option>
+    </select>
+    <button type="button" id="sound" class="sound" aria-pressed="false" aria-label="Включить музыку">♪</button>
+  </div>
+</header>
+
+<main id="start">
+ <div id="story" class="story">
+  <div class="stage" id="stage">
+
+   <div class="atmosphere" aria-hidden="true"></div>
+   <canvas id="snow" aria-hidden="true"></canvas>
+   <div class="frame" aria-hidden="true">
+     <span>✧</span><span>✧</span><span>✧</span><span>✧</span>
+   </div>
+
+   <div class="scene-title title-1" id="title1">
+     <div class="small" data-i18n="edition">Новогодняя сказка · 2027</div>
+     <h1 data-i18n="intro">Немного волшебства для тебя</h1>
+   </div>
+
+   <div class="scene-title title-2" id="title2">
+     <span class="ornate">✧</span>
+     <h2 data-i18n="sweet">Пусть твои дни будут сладкими</h2>
+   </div>
+
+   <div class="scene-title title-3" id="title3">
+     <span class="ornate">✧</span>
+     <h2 data-i18n="dream">И пусть твои мечты сбываются</h2>
+   </div>
+
+   <div class="globe" id="globe" aria-label="Новогодний стеклянный шар">
+    <div class="thread"></div>
+
+    <div class="globe-body">
+
+      <div class="globe-layer" data-globe="0">
+        <img src="assets/images/carousel.png.png" alt="Карусель в стеклянном шаре">
+        <video muted loop playsinline webkit-playsinline preload="none" aria-hidden="true"
+          poster="assets/images/carousel.png.png"
+          data-src="assets/video/carousel.mp4"></video>
+      </div>
+
+      <div class="globe-layer" data-globe="1">
+        <img src="assets/images/gingerbread.png.png" alt="Пряничный городок в стеклянном шаре">
+        <video muted loop playsinline webkit-playsinline preload="none" aria-hidden="true"
+          poster="assets/images/gingerbread.png.png"
+          data-src="assets/video/gingerbread.mp4"></video>
+      </div>
+
+      <div class="globe-layer" data-globe="2">
+        <img src="assets/images/ballet.png.png" alt="Балет в стеклянном шаре">
+        <video muted loop playsinline webkit-playsinline preload="none" aria-hidden="true"
+          poster="assets/images/ballet.png.png"
+          data-src="assets/video/ballet.mp4"></video>
+      </div>
+
+      <div class="globe-flurries" aria-hidden="true"></div>
+      <div id="blizzard" class="blizzard" aria-hidden="true"></div>
+
+    </div>
+   </div>
+
+   <div id="book-scene" class="book-scene">
+    <div class="book-camera" id="book-camera">
+      <div class="book" id="book" role="group" aria-label="Новогодняя открытка">
+
+       <div class="page right-page" id="letter-page">
+        <div class="page-border"></div>
+        <div class="letter">
+          <span class="letter-ornament">✧</span>
+          <h2 id="greeting">Дорогой человек!</h2>
+          <div id="letter-text">
+            <p>Пусть Новый год принесёт тебе прекрасные моменты, неожиданные радости и исполнение заветных мечтаний.</p>
+            <p>Пусть твой дом будет наполнен теплом, сердце — любовью, а каждый день дарит поводы для улыбки.</p>
+            <p>Пусть у тебя будет больше времени на любимые занятия и людей, рядом с которыми ты счастлив.</p>
+            <p>И пусть немного волшебства находит тебя, где бы ты ни был.</p>
+            <p class="letter-finale">Счастливого Рождества и Нового года!</p>
+          </div>
+          <p id="signature">С любовью.</p>
+        </div>
+       </div>
+
+       <div class="cover" id="cover">
+
+        <div class="page front-page" id="front-page">
+         <div class="cover-border"></div>
+         <div class="cover-title">
+           <span>✦</span>
+           <h2 data-i18n="cover">Счастливого Рождества и Нового года</h2>
+         </div>
+
+         <div class="tree-frame">
+
+          <img class="tree" src="assets/images/tree.png.png" alt="Новогодняя ёлка с розовыми бантами">
+
+          <div class="mini-ornament mini-1">
+            <img src="assets/images/carousel.png.png" alt="">
+          </div>
+          <div class="mini-ornament mini-2">
+            <img src="assets/images/gingerbread.png.png" alt="">
+          </div>
+          <div class="mini-ornament mini-3">
+            <img src="assets/images/ballet.png.png" alt="">
+          </div>
+
+          <span class="tree-light l1"></span>
+          <span class="tree-light l2"></span>
+          <span class="tree-light l3"></span>
+          <span class="tree-light l4"></span>
+          <span class="tree-light l5"></span>
+
+         </div>
+         <div class="year">2027</div>
+        </div>
+
+        <div class="page left-page" id="village-page">
+         <div class="page-border"></div>
+         <h2 data-i18n="makeWish">Загадай желание</h2>
+
+         <div class="village">
+            <img src="assets/images/village.png.png" alt="Заснеженный сказочный городок">
+            <div class="village-shade"></div>
+            <div class="village-snow" aria-hidden="true"></div>
+            <div class="wish-stars" aria-hidden="true">✦ <span>✧</span> ✦ <span>✦</span> ✧</div>
+            <div class="shooting-star" aria-hidden="true">✦</div>
+         </div>
+
+         <span class="page-flourish">✧ ─── ✧</span>
+        </div>
+
+       </div>
+      </div>
+    </div>
+   </div>
+
+   <div id="scroll-cue" class="scroll-cue">
+     <span data-i18n="scroll">Прокрути, чтобы открыть сказку</span>
+     <span class="arrow">↓</span>
+   </div>
+
+   <div class="final" id="final" aria-hidden="true">
+    <p id="final-message" data-i18n="final">Немного волшебства становится ещё прекраснее, когда им делишься.</p>
+
+    <div class="final-actions">
+      <button type="button" class="primary" id="wish-button" data-i18n="wishButton">
+        Загадать желание
+      </button>
+      <button type="button" class="secondary" id="share-button" data-i18n="send">
+        Отправить сказку
+      </button>
+    </div>
+
+    <button class="text-button" type="button" id="replay" data-i18n="replay">
+      Посмотреть ещё раз
+    </button>
+   </div>
+
+   <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+   <div id="sparkles" aria-hidden="true"></div>
+
+  </div>
+  <div id="final-anchor" aria-hidden="true"></div>
+ </div>
+</main>
+
+<dialog id="share-dialog" aria-labelledby="dialog-title">
+
+ <button type="button" class="dialog-close" id="close-dialog" aria-label="Закрыть">×</button>
+ <div class="dialog-deco">✧</div>
+ <h2 id="dialog-title" data-i18n="send">Отправить сказку</h2>
+
+ <form id="share-form">
+  <label for="to" data-i18n="to">Кому</label>
+  <input id="to" name="to" maxlength="24" autocomplete="off" type="text">
+
+  <label for="from" data-i18n="from">От кого</label>
+  <input id="from" name="from" maxlength="24" autocomplete="off" type="text">
+
+  <div class="link-preview">
+    <label for="share-url" data-i18n="link">Твоя персональная ссылка</label>
+    <input id="share-url" type="text" readonly>
+  </div>
+
+  <button type="button" class="primary" id="copy" data-i18n="copy">Скопировать ссылку</button>
+  <button type="button" class="secondary" id="native-share" hidden data-i18n="share">Поделиться</button>
+  <p id="share-status" role="status" aria-live="polite"></p>
+ </form>
+
+</dialog>
+
+<noscript>
+  <div class="noscript">Для интерактивной открытки включите JavaScript. Счастливого Нового года!</div>
+</noscript>
+
+</body>
+</html>
